@@ -1,7 +1,6 @@
 import type { RequestEventTypeEnum } from './request-event-type.enum';
 import type { GameState } from '../../states/game/game.state';
 import type { GameEvent } from '../game-events/game.event';
-import type { MaybeArray } from '../../utils/maybe-array';
 import type { RobotId } from '../../states/entity/robot.id';
 
 /**
@@ -22,12 +21,12 @@ export interface RequestEvent {
 
   /**
    * Check if this request can be validated.
-   * @param gameState Validation is made according to the given game state.
+   * @param gameState The state of the game used for validation.
    */
   validate(gameState: Readonly<GameState>): boolean;
 
   /**
-   * Resolve this event to one or more events.
+   * Resolve this request to several events.
    */
-  resolve(): MaybeArray<GameEvent>;
+  resolve(): GameEvent[];
 }
