@@ -11,8 +11,8 @@ export abstract class EffectDefinition {
   abstract readonly maxStacks: number;
   abstract readonly refreshDuration: boolean;
 
-  public trigger(effectGameEvent: EffectGameEvent): GameEvent[] {
-    switch (effectGameEvent.trigger) {
+  public trigger(trigger: EffectTrigger, effectGameEvent: EffectGameEvent): GameEvent[] {
+    switch (trigger) {
       case EffectTrigger.ON_WALK:
         return this.onWalk(effectGameEvent);
       case EffectTrigger.ON_TURN_START:
