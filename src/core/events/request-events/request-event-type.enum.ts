@@ -2,8 +2,4 @@ export enum RequestEventTypeEnum {
   ACTION = 'ACTION',
   MOVEMENT = 'MOVEMENT',
   TURN_END = 'TURN_END',
-  EQUIP_ITEM = 'EQUIP_ITEM',
-  SELECT_REPLY = 'SELECT_REPLY',
-  SPAWN_ACTOR = 'SPAWN_ACTOR',
-  LEVEL_UP = 'LEVEL_UP',
 }

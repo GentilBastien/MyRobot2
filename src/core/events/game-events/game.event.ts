@@ -1,8 +1,7 @@
-import type { GameEventTypeEnum } from './game-event-type.enum';
+import type { EffectGameEvent } from './effect.game-event';
+import type { PositionGameEvent } from './position.game-event';
 
 /**
  * Event emitted in the game.
  */
-export interface GameEvent {
-  readonly gameEventTypeEnum: GameEventTypeEnum;
-}
+export type GameEvent = EffectGameEvent | PositionGameEvent;

@@ -1,13 +1,10 @@
 import type { GameEvent } from '../events/game-events/game.event';
-import type { GameEventTypeEnum } from '../events/game-events/game-event-type.enum';
 import type { ContextEvent } from '../events/context.event';
 import type { GameState } from '../states/game/game.state';
 
 /**
- * A {@link GameSystem} can handle any {@link GameEvent}. However, it only accepts some types
- * of {@link GameEvent} according to its {@link GameEventTypeEnum}. If the system does not
- * accept the game event type, it will handle nothing and returns null.
- * No exception thrown.
+ * A {@link GameSystem} can handle a precise type of {@link GameEvent}. If the system does not
+ * accept the game event type, it will handle nothing and returns null. No exception thrown.
  */
 export interface GameSystem {
   /**
@@ -19,18 +16,18 @@ export interface GameSystem {
 
 export abstract class AbstractSystem implements GameSystem {
   public handle(event: GameEvent, context: ContextEvent): Readonly<GameState> | null {
-    if (this.accept(event)) {
+    try {
       return this.process(event, context);
-    } else {
+    } catch (error) {
+      console.error(error);
       return null;
     }
   }
 
-  protected abstract acceptedEventTypes: GameEventTypeEnum[];
-
+  /**
+   * @throws ErrorSystem If an error occurred during handling.
+   * @param event The event handled.
+   * @param context The context used to handle the event.
+   */
   protected abstract process(event: GameEvent, context: ContextEvent): Readonly<GameState> | null;
-
-  private accept(event: GameEvent): boolean {
-    return this.acceptedEventTypes.includes(event.gameEventTypeEnum);
-  }
 }
