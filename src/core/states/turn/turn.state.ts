@@ -1,16 +1,16 @@
 import type { TurnId } from './turn.id';
+import type { RobotId } from '../robot/robot.id';
 
 export interface TurnState {
   readonly id: TurnId;
 
   /**
-   * Actor IDs in turn order.
-   *
+   * Robot IDs in turn order.
    */
-  readonly turnOrder: string[];
+  readonly turnOrder: RobotId[];
 
   /**
-   * Index into {@link turnOrder} for the actor whose turn is active.
+   * Index into {@link turnOrder} for the robot whose turn is active.
    */
   readonly turnIndex: number;
 

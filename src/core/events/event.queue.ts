@@ -7,6 +7,14 @@ export class EventQueue {
     return this.events.length;
   }
 
+  public enqueueFirst(event: GameEvent): void {
+    this.events.splice(0, 0, event);
+  }
+
+  public enqueueFirstMany(events: GameEvent[]): void {
+    this.events.splice(0, 0, ...events);
+  }
+
   public enqueue(event: GameEvent): void {
     this.events.push(event);
   }
