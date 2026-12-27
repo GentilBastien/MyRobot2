@@ -1,5 +1,5 @@
 import type { TargetingResult } from './targeting.result';
-import type { RobotState } from '../../states/entity/robot.state';
+import type { RobotState } from '../../states/robot/robot.state';
 
 export function target(robotState: RobotState): TargetingResult {
   return {

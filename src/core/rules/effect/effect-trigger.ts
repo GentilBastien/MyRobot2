@@ -18,7 +18,7 @@ export enum EffectTrigger {
   ON_APPLY,
 
   /**
-   * Triggered when an entity walked on effect.
+   * Triggered when an robot walked on effect.
    */
   ON_WALK,
 

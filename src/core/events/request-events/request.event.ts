@@ -1,7 +1,7 @@
 import type { RequestEventTypeEnum } from './request-event-type.enum';
 import type { GameState } from '../../states/game/game.state';
 import type { GameEvent } from '../game-events/game.event';
-import type { RobotId } from '../../states/entity/robot.id';
+import type { RobotId } from '../../states/robot/robot.id';
 
 /**
  * Request emitted by an Actor.
@@ -15,7 +15,7 @@ export interface RequestEvent {
   readonly requestEventTypeEnum: RequestEventTypeEnum;
 
   /**
-   * The id of the entity who authored this request.
+   * The id of the robot who authored this request.
    */
   readonly entityId: RobotId;
 

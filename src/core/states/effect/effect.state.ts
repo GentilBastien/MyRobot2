@@ -1,5 +1,5 @@
 import type { EffectId } from './effect.id';
-import type { RobotId } from '../entity/robot.id';
+import type { RobotId } from '../robot/robot.id';
 
 export interface EffectState {
   id: EffectId;

@@ -8,7 +8,7 @@ import type { PositionGameEvent } from '../events/game-events/position.game-even
  */
 export class PositionSystem extends AbstractSystem {
   protected process(event: PositionGameEvent, context: ContextEvent): Readonly<GameState> {
-    //TODO, an event of EntityPositionChanged has been caught by the PositionSystem. Handle the event by updating the gamestate (by updating coordinates of the concerned entity)
+    //TODO, an event of EntityPositionChanged has been caught by the PositionSystem. Handle the event by updating the gamestate (by updating coordinates of the concerned robot)
     return context.gameState;
   }
 }

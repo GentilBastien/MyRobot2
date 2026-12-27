@@ -1,7 +1,7 @@
 import type { TurnState } from '../turn/turn.state';
-import type { RobotState } from '../entity/robot.state';
+import type { RobotState } from '../robot/robot.state';
 import type { GameId } from './game.id';
-import type { RobotId } from '../entity/robot.id';
+import type { RobotId } from '../robot/robot.id';
 import type { Metadata } from '../metadata/metadata';
 import type { EffectId } from '../effect/effect.id';
 import type { EffectState } from '../effect/effect.state';
